@@ -13,3 +13,8 @@
 - [x] Preços de Fortaleza com fonte e data; página Preços
 - [x] README e documentação (docs/), .env.example
 - [ ] Cotações de PET e vidro inteiro (aguardando fonte verificável)
+
+# Conteúdo Lucre com a Sustentabilidade
+- [x] Integrar modelo circular, parcerias, coleta e educação à página Como funciona e à apresentação inicial, sem promessas financeiras não comprovadas.
+- [x] Verificar a navegação e a apresentação no computador e no celular.
+- [x] Unificar a apresentação com Devoltaaouso, preservando catálogo, formulários, materiais autorizados e identidade do MVP.
