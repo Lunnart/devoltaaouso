@@ -25,6 +25,7 @@ export type Database = {
           state: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city: string
@@ -69,6 +70,7 @@ export type Database = {
           valid_to: string | null
           verification_status: string
         }
+        ComputedFields: never
         Insert: {
           buy_price_per_kg: number
           city?: string
@@ -138,6 +140,7 @@ export type Database = {
           name: string
           unit: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: string
@@ -168,6 +171,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document?: string | null
@@ -203,6 +207,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           hub_id?: string | null
           id?: string
