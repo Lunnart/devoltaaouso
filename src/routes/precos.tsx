@@ -45,9 +45,9 @@ function Prices() {
       {rows.map(r => <tr key={r.id}><td><strong>{r.name}</strong><span>{r.category}{r.price?.source_item ? ` · ${r.price.source_item}` : ''}</span></td>
         <td>{r.price ? <strong>{brl(Number(r.price.buy_price_per_kg))}/{r.unit}</strong> : <em>Cotação pendente</em>}</td>
         <td>{r.price ? `${r.price.city}–${r.price.state}` : 'Fortaleza–CE'}</td>
-        <td>{r.price?.source_url ? <a href={r.price.source_url} target="_blank" rel="noopener noreferrer">{r.price.source_name}<ExternalLink size={12} /></a> : '—'}</td>
+        <td>{r.price?.source_url ? <a href={r.price.source_url} target="_blank" rel="noopener noreferrer">{r.price.source_name}<ExternalLink size={12} /></a> : r.price?.source_name ?? '—'}</td>
         <td>{date(r.price?.reference_date ?? null)}</td>
-        <td>{r.price ? <span className="price-badge">{typeLabel[r.price.price_type] ?? r.price.price_type}</span> : <span className="price-badge pending">Sem fonte</span>}{r.price?.notes && <span>{r.price.notes}</span>}</td></tr>)}
+        <td>{r.price ? <span className={`price-badge${r.price.verification_status === 'nao_verificado' ? ' pending' : ''}`}>{r.price.verification_status === 'nao_verificado' ? 'Referência estimada · não verificada' : typeLabel[r.price.price_type] ?? r.price.price_type}</span> : <span className="price-badge pending">Sem fonte</span>}{r.price?.notes && <span>{r.price.notes}</span>}</td></tr>)}
     </tbody></table></div>}
   </section></main>
 }

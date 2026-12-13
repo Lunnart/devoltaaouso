@@ -16,9 +16,12 @@ Regras: só valores com fonte verificável; nada inventado; sem fonte = **cotaç
 | Baterias e pilhas | Bateria Notebook / Celular | 2,00 | Média de referência |
 
 ## Sem preço (cotação pendente)
-- **Plástico PET** — a fonte não publica PET para Fortaleza.
-- **Vidro (embalagens inteiras)** — a fonte só lista cacos, que não são aceitos no sistema.
 - **Pilhas comuns** — sem item específico na fonte.
+
+## Referências estimadas aprovadas em 13/12/2026
+- **Plástico PET: R$ 1,80/kg** e **Vidro: R$ 0,20/kg**, aprovados pela responsável pelo projeto para planejamento.
+- Não há fonte de mercado verificável para estes dois valores; não são médias regionais comprovadas nem ofertas do Hub Piloto. São registrados como `nao_verificado` e exibidos como **Referência estimada · não verificada**. Confirmar com o comprador antes de negociar.
+- O nome exibido passa a ser **Vidro**, sem alterar a restrição existente contra cacos de vidro.
 
 ## Materiais não aceitos
 Cobre, papel misto, plástico PP, plástico PEAD, metais diversos, cacos de vidro, madeira e têxtil. Registros antigos foram **desativados** (não excluídos) para preservar o histórico.

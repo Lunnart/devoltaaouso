@@ -20,4 +20,5 @@
 - Roles live only in `public.user_roles` (checked via `has_role`/`manages_hub` security-definer functions); never on profiles, to prevent privilege escalation.
 - Weights use numeric(12,3) and money numeric(12,2); never floats, so financial math stays exact.
 - Material prices live only in `material_prices` with source, date, price type and verification; never invent prices — no verifiable source means "cotação pendente". Retired materials are deactivated, never deleted, to keep history.
+- Owner-approved planning estimates may be stored with `nao_verificado` and their actual provenance; always show their unverified status and never present them as verified regional averages or hub offers.
 - Public price reads must require a current validity period, active material and active hub; administrators retain all history and managers retain their hub history, so historical records stay protected without blocking operations. Preserve the database-role regression checks when changing these policies.

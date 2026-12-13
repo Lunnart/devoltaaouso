@@ -12,7 +12,8 @@
 - [x] Restringir materiais aos autorizados (inclui baterias e pilhas; sem cacos de vidro)
 - [x] Preços de Fortaleza com fonte e data; página Preços
 - [x] README e documentação (docs/), .env.example
-- [ ] Cotações de PET e vidro inteiro (aguardando fonte verificável)
+- [x] Preencher PET e Vidro com estimativas aprovadas, explicitamente não verificadas, e exibir apenas Vidro como nome.
+- [ ] Substituir as estimativas de PET e Vidro por cotações verificadas (aguardando fonte ou comprador).
 
 # Conteúdo Lucre com a Sustentabilidade
 - [x] Integrar modelo circular, parcerias, coleta e educação à página Como funciona e à apresentação inicial, sem promessas financeiras não comprovadas.
