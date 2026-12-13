@@ -16,6 +16,7 @@
 - Validate contact forms with the shared schema in `src/lib/contact.ts` on both browser and server so limits never drift.
 - Use dedicated catalog, lot-detail, and how-it-works routes, with route-level social metadata for independent navigation and sharing.
 - Integrate circular-economy program content into the existing how-it-works page and link it from the home page, rather than replacing the marketplace flow or creating a second landing page.
+- Keep hub preparation guidance in `docs/protocolo-operacional-hubs.md` and summarize it on the how-it-works page; guidance must not imply that demonstration lots are inspected or certified.
 - Roles live only in `public.user_roles` (checked via `has_role`/`manages_hub` security-definer functions); never on profiles, to prevent privilege escalation.
 - Weights use numeric(12,3) and money numeric(12,2); never floats, so financial math stays exact.
 - Material prices live only in `material_prices` with source, date, price type and verification; never invent prices — no verifiable source means "cotação pendente". Retired materials are deactivated, never deleted, to keep history.

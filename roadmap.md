@@ -18,3 +18,8 @@
 - [x] Integrar modelo circular, parcerias, coleta e educação à página Como funciona e à apresentação inicial, sem promessas financeiras não comprovadas.
 - [x] Verificar a navegação e a apresentação no computador e no celular.
 - [x] Unificar a apresentação com Devoltaaouso, preservando catálogo, formulários, materiais autorizados e identidade do MVP.
+
+# Protocolo operacional dos hubs
+- [x] Documentar triagem preliminar, segregação de contaminados e pré-compactação segura de latas e PET.
+- [x] Apresentar as diretrizes na página Como funciona, sem certificar lotes demonstrativos.
+- [x] Conferir a apresentação do protocolo no computador e no celular.
