@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -36,6 +36,7 @@ function Conta() {
       <p className="text-sm font-semibold">Perfil de acesso</p>
       <p className="mt-1">{roles.isLoading ? "Carregando…" : (roles.data ?? []).map(r => ROLE_LABEL[r] ?? r).join(", ") || "—"}</p>
     </div>
+    {roles.data?.includes("admin") && <Button asChild className="mt-6 mr-3"><Link to="/admin-lotes">Gerenciar lotes reais</Link></Button>}
     <Button variant="outline" className="mt-6" onClick={sair}>Sair</Button>
   </main>;
 }

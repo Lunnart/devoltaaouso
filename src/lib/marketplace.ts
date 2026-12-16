@@ -25,7 +25,7 @@ export const lots = [
   { id: 'baterias-pilhas', title: 'Baterias e pilhas usadas', category: 'Eletroeletrônicos', image: baterias, gallery: [] as string[], city: 'Fortaleza', state: 'CE', weight: '150 kg', recurring: false, price: null as number | null, unit: '', company: 'Gerador demonstrativo G', description: 'Baterias de celular e notebook e pilhas comuns, acondicionadas em recipiente fechado. Destinação a recicladores habilitados.' },
   { id: 'garrafas-vidro', title: 'Vidro', category: 'Vidro', image: vidro, gallery: [] as string[], city: 'Fortaleza', state: 'CE', weight: '2 toneladas/mês', recurring: true, price: null as number | null, unit: '', company: 'Gerador demonstrativo H', description: 'Garrafas de vidro inteiras de bares e restaurantes, separadas por cor. Não inclui cacos.' },
 ]
-export type Lot = typeof lots[number]
+export type Lot = { id: string; title: string; category: string; image: string; gallery: string[]; city: string; state: string; weight: string; recurring: boolean; price: number | null; unit: string; company: string; description: string; real?: boolean }
 export function filterLots(search: string, category: string, city: string) {
   const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   const term = normalize(search.trim())

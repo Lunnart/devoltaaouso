@@ -24,3 +24,8 @@
 - [x] Documentar triagem preliminar, segregação de contaminados e pré-compactação segura de latas e PET.
 - [x] Apresentar as diretrizes na página Como funciona, sem certificar lotes demonstrativos.
 - [x] Conferir a apresentação do protocolo no computador e no celular.
+
+# Administração do piloto
+- [ ] Criar armazenamento de lotes reais e imagens com acesso restrito à equipe.
+- [ ] Criar revisão e publicação administrativa e integrar catálogo e detalhes.
+- [ ] Testar permissões, publicação e apresentação no computador e celular.

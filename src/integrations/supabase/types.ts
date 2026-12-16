@@ -48,6 +48,81 @@ export type Database = {
         }
         Relationships: []
       }
+      marketplace_lots: {
+        Row: {
+          city: string
+          company: string
+          created_at: string
+          created_by: string
+          description: string
+          id: string
+          logistics_confirmed: boolean
+          material_id: string
+          photo_paths: string[]
+          publication_authorized: boolean
+          published_at: string | null
+          recurring: boolean
+          state: string
+          status: string
+          title: string
+          triage_confirmed: boolean
+          updated_at: string
+          updated_by: string
+          weight_kg: number
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          company: string
+          created_at?: string
+          created_by?: string
+          description: string
+          id?: string
+          logistics_confirmed?: boolean
+          material_id: string
+          photo_paths?: string[]
+          publication_authorized?: boolean
+          published_at?: string | null
+          recurring?: boolean
+          state?: string
+          status?: string
+          title: string
+          triage_confirmed?: boolean
+          updated_at?: string
+          updated_by?: string
+          weight_kg: number
+        }
+        Update: {
+          city?: string
+          company?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          id?: string
+          logistics_confirmed?: boolean
+          material_id?: string
+          photo_paths?: string[]
+          publication_authorized?: boolean
+          published_at?: string | null
+          recurring?: boolean
+          state?: string
+          status?: string
+          title?: string
+          triage_confirmed?: boolean
+          updated_at?: string
+          updated_by?: string
+          weight_kg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_lots_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       material_prices: {
         Row: {
           buy_price_per_kg: number

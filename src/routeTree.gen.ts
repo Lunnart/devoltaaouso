@@ -17,6 +17,7 @@ import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
 import { Route as DuvidasRouteImport } from './routes/duvidas'
 import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminLotesRouteImport } from './routes/_authenticated/admin-lotes'
 import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
 import { Route as LotesIdRouteImport } from './routes/lotes.$id'
 
@@ -59,6 +60,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminLotesRoute = AuthenticatedAdminLotesRouteImport.update({
+  id: '/admin-lotes',
+  path: '/admin-lotes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
   id: '/conta',
   path: '/conta',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/duvidas': typeof DuvidasRoute
   '/precos': typeof PrecosRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
 }
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/duvidas': typeof DuvidasRoute
   '/precos': typeof PrecosRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
 }
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/duvidas': typeof DuvidasRoute
   '/precos': typeof PrecosRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/_authenticated/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
 }
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/duvidas'
     | '/precos'
     | '/reset-password'
+    | '/admin-lotes'
     | '/conta'
     | '/lotes/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/duvidas'
     | '/precos'
     | '/reset-password'
+    | '/admin-lotes'
     | '/conta'
     | '/lotes/$id'
   id:
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/duvidas'
     | '/precos'
     | '/reset-password'
+    | '/_authenticated/admin-lotes'
     | '/_authenticated/conta'
     | '/lotes/$id'
   fileRoutesById: FileRoutesById
@@ -212,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin-lotes': {
+      id: '/_authenticated/admin-lotes'
+      path: '/admin-lotes'
+      fullPath: '/admin-lotes'
+      preLoaderRoute: typeof AuthenticatedAdminLotesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/conta': {
       id: '/_authenticated/conta'
       path: '/conta'
@@ -230,10 +249,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminLotesRoute: typeof AuthenticatedAdminLotesRoute
   AuthenticatedContaRoute: typeof AuthenticatedContaRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminLotesRoute: AuthenticatedAdminLotesRoute,
   AuthenticatedContaRoute: AuthenticatedContaRoute,
 }
 

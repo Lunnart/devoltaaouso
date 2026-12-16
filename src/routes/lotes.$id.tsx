@@ -1,13 +1,22 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, MapPin, Weight, Repeat2, Package, Building2, ArrowUpRight, ShieldCheck } from 'lucide-react'
 import { lots, formatPrice } from '@/lib/marketplace'
 import { ActionDialog, LotCard } from '@/components/marketplace'
 import { Button } from '@/components/ui/button'
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { lotDetailOptions } from '@/lib/lots.queries'
+import { LotRouteError, LotNotFound } from '@/components/lot-route-error'
 
 export const Route = createFileRoute('/lotes/$id')({
-  head: ({ params }) => {
-    const lot = lots.find(l => l.id === params.id)
+  loader: async ({ context, params }) => {
+    const lot = await context.queryClient.ensureQueryData(lotDetailOptions(params.id))
+    if (!lot) throw notFound()
+    return lot
+  },
+  errorComponent: LotRouteError,
+  notFoundComponent: LotNotFound,
+  head: ({ loaderData: lot }) => {
     const title = `${lot?.title ?? 'Lote não encontrado'} | Circular`
     const description = lot?.description ?? 'Explore os materiais disponíveis na Circular.'
     return {
@@ -28,7 +37,7 @@ const SWIPE_MIN_PX = 40
 
 function LotDetail() {
   const { id } = Route.useParams()
-  const lot = lots.find(l => l.id === id)
+  const { data: lot } = useSuspenseQuery(lotDetailOptions(id))
   const [contact, setContact] = useState(false)
   const [photo, setPhoto] = useState<string | null>(null)
   const touchStartX = useRef<number | null>(null)
@@ -83,7 +92,7 @@ function LotDetail() {
             onTouchStart={hasGallery ? onTouchStart : undefined}
             onTouchEnd={hasGallery ? onTouchEnd : undefined}
           >
-            <img className="detail-photo" src={photo ?? lot.image} alt={lot.title} width={700} height={600} draggable={false} />
+            <img className="detail-photo" src={photo ?? lot.image} alt={lot.title} width={700} height={600} draggable={false} fetchPriority="high" />
             {hasGallery && (
               <>
                 <button type="button" aria-label="Foto anterior" onClick={() => go(-1)} style={{ ...navBtn, left: 10 }}><ChevronLeft size={20} /></button>
@@ -101,10 +110,10 @@ function LotDetail() {
               ))}
             </div>
           )}
-          <p className="photo-caption">Imagem ilustrativa · Anúncio de demonstração</p>
+          <p className="photo-caption">{lot.real ? 'Fotos fornecidas pela empresa · Lote real' : 'Imagem ilustrativa · Anúncio de demonstração'}</p>
         </div>
         <div className="detail-content">
-          <span className="category-tag">{lot.category}</span>
+          <span className="category-tag">{lot.category}</span><span className="demo-label">{lot.real ? 'Lote real · Revisado pela equipe' : 'Demonstração'}</span>
           <h1>{lot.title}</h1>
           <p className="detail-location"><MapPin size={17} />{lot.city}, {lot.state} · Localização aproximada</p>
           <div className="detail-facts">
@@ -114,13 +123,13 @@ function LotDetail() {
           <div className="detail-price"><span>Preço estimado</span><strong>{formatPrice(lot.price)} <small>{lot.unit}</small></strong></div>
           <Button className="h-12 w-full" onClick={() => setContact(true)}>Enviar proposta <ArrowUpRight size={18} /></Button>
           <p className="detail-safety"><ShieldCheck size={16} />Negociação direta, novas possibilidades.</p>
-          <div className="generator"><Building2 /><div><strong>{lot.company}</strong><span>Empresa geradora · Perfil demonstrativo</span></div></div>
+          <div className="generator"><Building2 /><div><strong>{lot.company}</strong><span>{lot.real ? 'Empresa geradora · Dados fornecidos para o piloto' : 'Empresa geradora · Perfil demonstrativo'}</span></div></div>
         </div>
       </div>
       <section className="description-section">
         <h2>Sobre este material</h2>
         <p>{lot.description}</p>
-        <p className="demo-note">Dados fictícios para demonstração. Os preços não constituem oferta comercial. Transporte, documentação ambiental e condições de retirada devem ser acordados entre as partes.</p>
+        <p className="demo-note">{lot.real ? 'Lote cadastrado e revisado pela equipe. Isso não constitui certificação ambiental nem garantia de qualidade. Confirme peso, disponibilidade, preço, documentação e retirada diretamente com o gerador.' : 'Dados fictícios para demonstração. Os preços não constituem oferta comercial. Transporte, documentação ambiental e condições de retirada devem ser acordados entre as partes.'}</p>
       </section>
       <section className="related-section">
         <h2>Outros materiais, novas possibilidades</h2>
