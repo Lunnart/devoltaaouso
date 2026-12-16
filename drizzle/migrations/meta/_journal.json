@@ -43,6 +43,13 @@
       "when": 1797096353604,
       "tag": "0005_restrict_hub_management_lookup",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797421525247,
+      "tag": "0006_restrict_role_lookup",
+      "breakpoints": true
     }
   ]
 }
