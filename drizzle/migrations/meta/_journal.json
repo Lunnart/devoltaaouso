@@ -85,6 +85,13 @@
       "when": 1798549047790,
       "tag": "0011_restrict_profile_personal_data_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798551149022,
+      "tag": "0012_restrict_inactive_hub_and_confirmed_prices",
+      "breakpoints": true
     }
   ]
 }
