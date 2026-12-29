@@ -29,3 +29,8 @@
 - [ ] Criar armazenamento de lotes reais e imagens com acesso restrito à equipe.
 - [ ] Criar revisão e publicação administrativa e integrar catálogo e detalhes.
 - [ ] Testar permissões, publicação e apresentação no computador e celular.
+
+# Atualização de segurança dos pacotes
+- [x] Atualizar os pacotes vulneráveis e conferir novamente as dependências de produção.
+- [x] Confirmar compatibilidade dos esquemas com Zod 4 e executar os testes.
+- [x] Verificar a navegação e os formulários no aplicativo.
