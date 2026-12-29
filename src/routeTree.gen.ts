@@ -20,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminLotesRouteImport } from './routes/_authenticated/admin-lotes'
 import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
 import { Route as LotesIdRouteImport } from './routes/lotes.$id'
+import { Route as ApiLotPhotosLotIdPhotoIndexRouteImport } from './routes/api/lot-photos.$lotId.$photoIndex'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -75,6 +76,12 @@ const LotesIdRoute = LotesIdRouteImport.update({
   path: '/lotes/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLotPhotosLotIdPhotoIndexRoute =
+  ApiLotPhotosLotIdPhotoIndexRouteImport.update({
+    id: '/api/lot-photos/$lotId/$photoIndex',
+    path: '/api/lot-photos/$lotId/$photoIndex',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
+  '/api/lot-photos/$lotId/$photoIndex': typeof ApiLotPhotosLotIdPhotoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +107,7 @@ export interface FileRoutesByTo {
   '/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
+  '/api/lot-photos/$lotId/$photoIndex': typeof ApiLotPhotosLotIdPhotoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +122,7 @@ export interface FileRoutesById {
   '/_authenticated/admin-lotes': typeof AuthenticatedAdminLotesRoute
   '/_authenticated/conta': typeof AuthenticatedContaRoute
   '/lotes/$id': typeof LotesIdRoute
+  '/api/lot-photos/$lotId/$photoIndex': typeof ApiLotPhotosLotIdPhotoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/admin-lotes'
     | '/conta'
     | '/lotes/$id'
+    | '/api/lot-photos/$lotId/$photoIndex'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/admin-lotes'
     | '/conta'
     | '/lotes/$id'
+    | '/api/lot-photos/$lotId/$photoIndex'
   id:
     | '__root__'
     | '/'
@@ -152,6 +164,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin-lotes'
     | '/_authenticated/conta'
     | '/lotes/$id'
+    | '/api/lot-photos/$lotId/$photoIndex'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -164,6 +177,7 @@ export interface RootRouteChildren {
   PrecosRoute: typeof PrecosRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   LotesIdRoute: typeof LotesIdRoute
+  ApiLotPhotosLotIdPhotoIndexRoute: typeof ApiLotPhotosLotIdPhotoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -245,6 +259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LotesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/lot-photos/$lotId/$photoIndex': {
+      id: '/api/lot-photos/$lotId/$photoIndex'
+      path: '/api/lot-photos/$lotId/$photoIndex'
+      fullPath: '/api/lot-photos/$lotId/$photoIndex'
+      preLoaderRoute: typeof ApiLotPhotosLotIdPhotoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -271,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrecosRoute: PrecosRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   LotesIdRoute: LotesIdRoute,
+  ApiLotPhotosLotIdPhotoIndexRoute: ApiLotPhotosLotIdPhotoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

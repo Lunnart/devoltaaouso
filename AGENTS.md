@@ -25,4 +25,5 @@
 - Public price reads must require a current validity period, active material and active hub; administrators retain all history and managers retain their hub history, so historical records stay protected without blocking operations. Preserve the database-role regression checks when changing these policies.
 - Administrator roles are assigned only through protected administrative operations; never grant roles from email addresses or unverified authentication metadata.
 - AI Gateway calls such as `askAssistant` must use `requireSupabaseAuth`; public FAQ content remains separate from the paid assistant.
-- `lot-photos` has no anonymous storage SELECT policy: public lot images are signed in `lots.server.ts` after the published-lot RLS read, administrator browser reads are owner-bound, and the publication trigger only validates photo existence.
+- Only administrators can mark material prices verified or change hub status; managers may save unverified/expired prices and edit active hub details.
+- `lot-photos` has no anonymous storage SELECT policy: public lot images are served through `/api/lot-photos/...` after a fresh published-lot RLS read, never through client-facing signed URLs; administrator browser reads are owner-bound, and the publication trigger only validates photo existence.

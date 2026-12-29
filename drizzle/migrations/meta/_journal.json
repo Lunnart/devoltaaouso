@@ -64,6 +64,13 @@
       "when": 1798547629290,
       "tag": "0008_restrict_admin_and_lot_photo_access",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798548171593,
+      "tag": "0009_restrict_price_verification_and_hub_reactivation",
+      "breakpoints": true
     }
   ]
 }

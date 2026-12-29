@@ -17,3 +17,8 @@ export const lotSchema = z.object({
 export type LotInput = z.input<typeof lotSchema>
 export type LotRecord = Database['public']['Tables']['marketplace_lots']['Row']
 export type MaterialOption = { id: string; name: string; category: string }
+
+export function publishedPhotoPath(row: Pick<LotRecord, 'status' | 'photo_paths'>, index: number) {
+ if (row.status !== 'publicado' || !Number.isInteger(index) || index < 0 || index > 5) return null
+ return row.photo_paths[index] ?? null
+}
