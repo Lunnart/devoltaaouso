@@ -71,6 +71,13 @@
       "when": 1798548171593,
       "tag": "0009_restrict_price_verification_and_hub_reactivation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798548692246,
+      "tag": "0010_limit_public_marketplace_lot_columns",
+      "breakpoints": true
     }
   ]
 }

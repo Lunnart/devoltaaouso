@@ -40,6 +40,16 @@ describe('security regressions', () => {
     expect(publishedPhotoPath({ ...lot, status: 'rascunho' }, 0)).toBeNull()
   })
 
+  it('does not expose internal review or staff columns through public lot reads', () => {
+    const sql = read('drizzle/migrations/0010_limit_public_marketplace_lot_columns.sql')
+    expect(sql).toContain('REVOKE SELECT ON public.marketplace_lots FROM anon, authenticated;')
+    expect(sql).toContain('GRANT SELECT (id, material_id, title, company, city, state, weight_kg, recurring, description, photo_paths, status, created_at, published_at)')
+    expect(sql).toContain('Anonymous callers must not read staff account identifiers')
+    const functions = read('src/lib/lots.functions.ts')
+    expect(functions).toContain('.select(publicLotColumns')
+    expect(functions).toContain("supabaseAdmin.from('marketplace_lots')")
+  })
+
   it('keeps price verification and hub status changes under administrator control', () => {
     const sql = read('drizzle/migrations/0009_restrict_price_verification_and_hub_reactivation.sql')
     expect(sql).toContain("AND verification_status IN ('nao_verificado', 'expirado')")

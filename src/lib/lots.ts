@@ -16,6 +16,8 @@ export const lotSchema = z.object({
 })
 export type LotInput = z.input<typeof lotSchema>
 export type LotRecord = Database['public']['Tables']['marketplace_lots']['Row']
+export const publicLotColumns = 'id,material_id,title,company,city,state,weight_kg,recurring,description,photo_paths,status,created_at,published_at'
+export type PublicLotRecord = Pick<LotRecord, 'id' | 'material_id' | 'title' | 'company' | 'city' | 'state' | 'weight_kg' | 'recurring' | 'description' | 'photo_paths' | 'status' | 'created_at' | 'published_at'>
 export type MaterialOption = { id: string; name: string; category: string }
 
 export function publishedPhotoPath(row: Pick<LotRecord, 'status' | 'photo_paths'>, index: number) {

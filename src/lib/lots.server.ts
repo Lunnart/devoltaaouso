@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/integrations/supabase/types'
 import type { Lot } from './marketplace'
-import { publishedPhotoPath, type LotRecord } from './lots'
+import { publishedPhotoPath, type PublicLotRecord } from './lots'
 import { supabaseAdmin } from '@/integrations/supabase/client.server'
 
 export function publicClient() {
@@ -20,7 +20,7 @@ export async function assertAdmin(client: SupabaseClient<Database>, userId: stri
  const { data, error } = await client.rpc('has_role', { _user_id: userId, _role: 'admin' })
  if (error || data !== true) throw new Error('Acesso restrito à equipe administradora.')
 }
-export async function toPublicLot(row: LotRecord, category: string): Promise<Lot> {
+export async function toPublicLot(row: PublicLotRecord, category: string): Promise<Lot> {
  const gallery = row.photo_paths.map((_, index) => `/api/lot-photos/${row.id}/${index}`)
  return { id: row.id, title: row.title, company: row.company, category, city: row.city, state: 'CE',
   weight: `${new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(Number(row.weight_kg))} kg${row.recurring ? '/mês' : ''}`,
