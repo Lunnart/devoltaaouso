@@ -1,10 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useServerFn } from '@tanstack/react-start'
 import { useState } from 'react'
 import { Send, Mail, Bot } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { askAssistant, type AssistantReply } from '@/lib/assistant.functions'
 import { approvedFaq, TEAM_EMAIL } from '@/lib/faq'
+import { supabase } from '@/integrations/supabase/client'
 
 export const Route = createFileRoute('/duvidas')({
   head: () => ({ meta: [
@@ -24,13 +25,18 @@ function Duvidas() {
   const [asked, setAsked] = useState('')
   const [reply, setReply] = useState<AssistantReply | null>(null)
   const [loading, setLoading] = useState(false)
+  const [signedOut, setSignedOut] = useState(false)
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     if (question.trim().length < 3 || loading) return
     setLoading(true); setReply(null); setAsked(question.trim())
-    try { setReply(await ask({ data: { question: question.trim() } })) }
-    catch { setReply({ answered: false, answer: '', error: 'Não foi possível consultar o assistente.' }) }
+    try {
+      const { data: auth } = await supabase.auth.getUser()
+      if (!auth.user) { setSignedOut(true); return }
+      setSignedOut(false)
+      setReply(await ask({ data: { question: question.trim() } }))
+    } catch { setReply({ answered: false, answer: '', error: 'Não foi possível consultar o assistente.' }) }
     finally { setLoading(false) }
   }
 
@@ -45,6 +51,7 @@ function Duvidas() {
         <small className="text-muted-foreground">Não inclua dados pessoais. Perguntas sem resposta ficam registradas para a equipe responder.</small>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><small className="text-muted-foreground">{question.length}/500</small><Button type="submit" disabled={loading || question.trim().length < 3}>{loading ? 'Pensando…' : 'Perguntar'} <Send size={16} /></Button></div>
       </form>
+      {signedOut && <p role="alert" className="mt-5 rounded-md border border-border bg-card p-4 text-sm">Entre na sua conta para usar o assistente. <Link to="/auth" className="font-semibold underline">Entrar ou criar conta</Link>. As perguntas frequentes continuam disponíveis abaixo.</p>}
       {reply && <div className="rounded-md border border-border bg-card p-5" style={{ marginTop: 24 }} aria-live="polite">
         {reply.answered ? <><p style={{ display: 'flex', gap: 8, fontWeight: 600 }}><Bot size={20} /> Resposta</p><p style={{ marginTop: 8 }}>{reply.answer}</p></> : <>
           <p style={{ fontWeight: 600 }}>{reply.error ?? 'Ainda não temos uma resposta aprovada para essa pergunta.'}</p>

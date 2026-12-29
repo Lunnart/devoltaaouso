@@ -22,7 +22,7 @@ export const saveLot = createServerFn({ method: 'POST' }).middleware([requireSup
  .inputValidator(v => lotSchema.parse(v))
  .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId)
-  const { data: saved, error } = await context.supabase.from('marketplace_lots').upsert(data).select('id').single()
+  const { data: saved, error } = await context.supabase.from('marketplace_lots').upsert({ ...data, weight_kg: Number(data.weight_kg) }).select('id').single()
   if (error) throw new Error('Não foi possível salvar. Confira o material ativo, as fotos e os itens de revisão.')
   return saved
  })
@@ -40,7 +40,7 @@ export const getPublicLots = createServerFn({ method: 'GET' })
   if (term) query = query.or(`title.ilike.%${term}%,company.ilike.%${term}%,city.ilike.%${term}%`)
   const { data: rows, error, count } = await query
   if (error) throw new Error('Não foi possível carregar o catálogo.')
-  return { lots: await Promise.all((rows ?? []).map(row => toPublicLot(client, row, materials?.find(m => m.id === row.material_id)?.category ?? ''))), count: count ?? 0 }
+  return { lots: await Promise.all((rows ?? []).map(row => toPublicLot(row, materials?.find(m => m.id === row.material_id)?.category ?? ''))), count: count ?? 0 }
  })
 export const getPublicLot = createServerFn({ method: 'GET' }).inputValidator(v => z.object({ id: z.string().uuid() }).parse(v))
  .handler(async ({ data }) => {
@@ -50,5 +50,5 @@ export const getPublicLot = createServerFn({ method: 'GET' }).inputValidator(v =
   if (!row) return null
   const { data: material, error: me } = await client.from('materials').select('category').eq('id',row.material_id).eq('active',true).maybeSingle()
   if (me) throw new Error('Não foi possível carregar o material.')
-  return material ? toPublicLot(client,row,material.category) : null
+  return material ? toPublicLot(row,material.category) : null
  })

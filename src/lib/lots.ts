@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Database } from '@/integrations/supabase/types'
 
 export const lotStatuses = ['rascunho', 'em_revisao', 'publicado', 'encerrado'] as const
 export const statusLabels: Record<string, string> = { rascunho: 'Rascunho', em_revisao: 'Em revisão', publicado: 'Publicado', encerrado: 'Encerrado' }
@@ -14,5 +15,5 @@ export const lotSchema = z.object({
  if (v.status === 'publicado' && !(v.triage_confirmed && v.logistics_confirmed && v.publication_authorized && v.photo_paths.length)) ctx.addIssue({ code: 'custom', message: 'Para publicar, adicione fotos e confirme todos os itens da revisão.', path: ['status'] })
 })
 export type LotInput = z.input<typeof lotSchema>
-export type LotRecord = Omit<z.output<typeof lotSchema>, 'weight_kg'> & { weight_kg: number | string; created_at: string; updated_at: string; published_at: string | null }
+export type LotRecord = Database['public']['Tables']['marketplace_lots']['Row']
 export type MaterialOption = { id: string; name: string; category: string }

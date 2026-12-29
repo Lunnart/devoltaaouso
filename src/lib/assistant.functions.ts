@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
 import { approvedFaq } from './faq'
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
 
 export type AssistantReply = { answered: boolean; answer: string; error?: string; forwarded?: boolean }
 
@@ -16,6 +17,7 @@ async function forwardToTeam(question: string, note: string) {
 }
 
 export const askAssistant = createServerFn({ method: 'POST' })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ question: z.string().trim().min(3).max(500) }).parse(d))
   .handler(async ({ data }): Promise<AssistantReply> => {
     const { generateResponse, GatewayError } = await import('@lovable.dev/ai-gateway')

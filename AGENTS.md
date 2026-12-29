@@ -23,3 +23,6 @@
 - Material prices live only in `material_prices` with source, date, price type and verification; never invent prices — no verifiable source means "cotação pendente". Retired materials are deactivated, never deleted, to keep history.
 - Owner-approved planning estimates may be stored with `nao_verificado` and their actual provenance; always show their unverified status and never present them as verified regional averages or hub offers.
 - Public price reads must require a current validity period, active material and active hub; administrators retain all history and managers retain their hub history, so historical records stay protected without blocking operations. Preserve the database-role regression checks when changing these policies.
+- Administrator roles are assigned only through protected administrative operations; never grant roles from email addresses or unverified authentication metadata.
+- AI Gateway calls such as `askAssistant` must use `requireSupabaseAuth`; public FAQ content remains separate from the paid assistant.
+- `lot-photos` has no anonymous storage SELECT policy: public lot images are signed in `lots.server.ts` after the published-lot RLS read, administrator browser reads are owner-bound, and the publication trigger only validates photo existence.

@@ -57,6 +57,13 @@
       "when": 1797421827808,
       "tag": "0007_marketplace_lots_team_publication",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798547629290,
+      "tag": "0008_restrict_admin_and_lot_photo_access",
+      "breakpoints": true
     }
   ]
 }
