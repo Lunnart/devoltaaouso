@@ -50,6 +50,15 @@ describe('security regressions', () => {
     expect(functions).toContain("supabaseAdmin.from('marketplace_lots')")
   })
 
+  it('limits personal profile reads to the owner and administrators', () => {
+    const sql = read('drizzle/migrations/0011_restrict_profile_personal_data_reads.sql')
+    expect(sql).toContain('ALTER POLICY "Ver o próprio perfil" ON public.profiles')
+    expect(sql).toContain('USING ((SELECT auth.uid()) = id);')
+    expect(sql).toContain('Hub managers must not read other members personal profiles')
+    expect(sql).toContain('Users must still read their own profile')
+    expect(sql).toContain('Administrators must retain profile management access')
+  })
+
   it('keeps price verification and hub status changes under administrator control', () => {
     const sql = read('drizzle/migrations/0009_restrict_price_verification_and_hub_reactivation.sql')
     expect(sql).toContain("AND verification_status IN ('nao_verificado', 'expirado')")

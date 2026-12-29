@@ -28,3 +28,4 @@
 - Only administrators can mark material prices verified or change hub status; managers may save unverified/expired prices and edit active hub details.
 - `lot-photos` has no anonymous storage SELECT policy: public lot images are served through `/api/lot-photos/...` after a fresh published-lot RLS read, never through client-facing signed URLs; administrator browser reads are owner-bound, and the publication trigger only validates photo existence.
 - Public marketplace lot reads expose only the columns used by public pages; internal review flags and staff account IDs require the verified-admin server path, never table-wide anonymous or authenticated SELECT.
+- Personal profile reads are limited to the profile owner and administrators; hub-management roles must never grant SELECT on other members' profiles or their personal details.

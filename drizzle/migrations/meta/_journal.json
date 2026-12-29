@@ -78,6 +78,13 @@
       "when": 1798548692246,
       "tag": "0010_limit_public_marketplace_lot_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798549047790,
+      "tag": "0011_restrict_profile_personal_data_reads",
+      "breakpoints": true
     }
   ]
 }
