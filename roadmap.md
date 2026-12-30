@@ -34,3 +34,8 @@
 - [x] Atualizar os pacotes vulneráveis e conferir novamente as dependências de produção.
 - [x] Confirmar compatibilidade dos esquemas com Zod 4 e executar os testes.
 - [x] Verificar a navegação e os formulários no aplicativo.
+
+# Acesso a hubs e confirmação de preços
+- [x] Encerrar acesso do gestor a hubs desativados e restringir cotações confirmadas à administração.
+- [x] Diferenciar cotações expiradas e não verificadas na página de preços.
+- [x] Executar testes, conferir a página e atualizar os dois alertas selecionados.

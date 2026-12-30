@@ -3,10 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { ExternalLink, Info } from 'lucide-react'
 import { supabase } from '@/integrations/supabase/client'
+import { priceStatus } from '@/lib/price-status'
 
 export const PRICE_DISCLAIMER = 'Os preços dos materiais recicláveis podem variar conforme a qualidade, quantidade, limpeza, localização e condições comerciais. Consulte a fonte e confirme a cotação diretamente com o comprador antes de realizar uma negociação.'
-
-const typeLabel: Record<string, string> = { anunciado: 'Preço anunciado', media_referencia: 'Média de referência', cotacao_confirmada: 'Cotação confirmada' }
 
 export const Route = createFileRoute('/precos')({
   head: () => ({ meta: [
@@ -42,12 +41,12 @@ function Prices() {
     <label className="select-field price-filter"><select aria-label="Material" value={cat} onChange={e => setCat(e.target.value)}><option value="">Todos os materiais</option>{cats.map(c => <option key={c}>{c}</option>)}</select></label>
     {isLoading ? <p>Carregando preços…</p> : error ? <p>Não foi possível carregar os preços agora.</p> :
     <div className="price-table-wrap"><table className="price-table"><thead><tr><th>Material</th><th>Preço</th><th>Cidade</th><th>Fonte</th><th>Data</th><th>Confirmação</th></tr></thead><tbody>
-      {rows.map(r => <tr key={r.id}><td><strong>{r.name}</strong><span>{r.category}{r.price?.source_item ? ` · ${r.price.source_item}` : ''}</span></td>
+      {rows.map(r => { const status = r.price ? priceStatus(r.price) : null; return <tr key={r.id}><td><strong>{r.name}</strong><span>{r.category}{r.price?.source_item ? ` · ${r.price.source_item}` : ''}</span></td>
         <td>{r.price ? <strong>{brl(Number(r.price.buy_price_per_kg))}/{r.unit}</strong> : <em>Cotação pendente</em>}</td>
         <td>{r.price ? `${r.price.city}–${r.price.state}` : 'Fortaleza–CE'}</td>
         <td>{r.price?.source_url ? <a href={r.price.source_url} target="_blank" rel="noopener noreferrer">{r.price.source_name}<ExternalLink size={12} /></a> : r.price?.source_name ?? '—'}</td>
         <td>{date(r.price?.reference_date ?? null)}</td>
-        <td>{r.price ? <span className={`price-badge${r.price.verification_status === 'nao_verificado' ? ' pending' : ''}`}>{r.price.verification_status === 'nao_verificado' ? 'Referência estimada · não verificada' : typeLabel[r.price.price_type] ?? r.price.price_type}</span> : <span className="price-badge pending">Sem fonte</span>}{r.price?.notes && <span>{r.price.notes}</span>}</td></tr>)}
+        <td>{status ? <span className={`price-badge${status.pending ? ' pending' : ''}`}>{status.label}</span> : <span className="price-badge pending">Sem fonte</span>}{r.price?.notes && <span>{r.price.notes}</span>}</td></tr>})}
     </tbody></table></div>}
   </section></main>
 }

@@ -22,10 +22,10 @@
 - Weights use numeric(12,3) and money numeric(12,2); never floats, so financial math stays exact.
 - Material prices live only in `material_prices` with source, date, price type and verification; never invent prices — no verifiable source means "cotação pendente". Retired materials are deactivated, never deleted, to keep history.
 - Owner-approved planning estimates may be stored with `nao_verificado` and their actual provenance; always show their unverified status and never present them as verified regional averages or hub offers.
-- Public price reads must require a current validity period, active material and active hub; administrators retain all history and managers retain their hub history, so historical records stay protected without blocking operations. Preserve the database-role regression checks when changing these policies.
+- Public price reads must require a current validity period, active material and active hub; administrators retain all history and managers retain history only for active assigned hubs. Preserve the database-role regression checks when changing these policies.
 - Administrator roles are assigned only through protected administrative operations; never grant roles from email addresses or unverified authentication metadata.
 - AI Gateway calls such as `askAssistant` must use `requireSupabaseAuth`; public FAQ content remains separate from the paid assistant.
-- Only administrators can mark material prices verified or change hub status; managers may save unverified/expired prices and edit active hub details.
+- Only administrators can mark material prices verified, use confirmed quotation types, or change hub status; managers may save unverified/expired nonconfirmed prices and edit active hub details. Confirmed quotations require verified status, and the display must also check validity.
 - `lot-photos` has no anonymous storage SELECT policy: public lot images are served through `/api/lot-photos/...` after a fresh published-lot RLS read, never through client-facing signed URLs; administrator browser reads are owner-bound, and the publication trigger only validates photo existence.
 - Public marketplace lot reads expose only the columns used by public pages; internal review flags and staff account IDs require the verified-admin server path, never table-wide anonymous or authenticated SELECT.
 - Personal profile reads are limited to the profile owner and administrators; hub-management roles must never grant SELECT on other members' profiles or their personal details.

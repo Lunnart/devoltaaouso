@@ -7,6 +7,25 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8'
 const migration = read('drizzle/migrations/0008_restrict_admin_and_lot_photo_access.sql')
 
 describe('security regressions', () => {
+  it('ends hub management on deactivation and preserves database-role checks', () => {
+    const sql = read('drizzle/migrations/0012_restrict_inactive_hub_and_confirmed_prices.sql')
+    expect(sql).toContain('JOIN public.hubs h ON h.id = ur.hub_id')
+    expect(sql).toContain("AND h.status = 'ativo'")
+    expect(sql).toContain('Managers must not read prices from inactive hubs')
+    expect(sql).toContain('Managers must not update prices from inactive hubs')
+    expect(sql).toContain('Managers must not insert prices into inactive hubs')
+    expect(sql).toContain('Administrators must retain inactive hub history access')
+  })
+
+  it('reserves verified confirmed quotations for administrators', () => {
+    const sql = read('drizzle/migrations/0012_restrict_inactive_hub_and_confirmed_prices.sql')
+    expect(sql).toContain("CHECK (price_type <> 'cotacao_confirmada' OR verification_status = 'verificado')")
+    expect(sql.match(/AND price_type <> 'cotacao_confirmada'/g)).toHaveLength(2)
+    expect(sql).toContain('Managers must not insert confirmed prices')
+    expect(sql).toContain('Managers must not update prices to confirmed')
+    expect(sql).toContain('Administrators must be able to register verified confirmed prices')
+  })
+
   it('requires authentication before the assistant can use AI credits', () => {
     const source = read('src/lib/assistant.functions.ts')
     expect(source).toContain("export const askAssistant = createServerFn({ method: 'POST' })\n  .middleware([requireSupabaseAuth])")
